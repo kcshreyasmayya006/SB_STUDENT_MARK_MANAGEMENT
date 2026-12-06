@@ -1,80 +1,834 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Student Mark Management</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <style>
-    body{background:#f4f6fb}.hero{background:#172554;color:white;border-radius:16px;padding:24px}
-    .card{border:0;box-shadow:0 4px 18px #17255412}.table thead th{background:#eaf0ff}
-    .form-label{font-weight:600}.badge-pass{background:#198754}.badge-dist{background:#0d6efd}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Student Mark Management System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6fb;
+        }
+
+        .header {
+            background: #172554;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .card {
+            border: none;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .form-label {
+            font-weight: bold;
+        }
+
+        .table thead {
+            background: #eaf0ff;
+        }
+    </style>
 </head>
+
 <body>
+
 <div class="container py-4">
-  <div class="hero mb-4"><h2 class="mb-1">Student Mark Management System</h2><p class="mb-0">Manage exam scores, filter results and identify top performers.</p></div>
-  <div class="row g-3">
-    <div class="col-lg-4">
-      <div class="card p-3">
-        <h5 id="formTitle">Add Student Mark</h5>
-        <form id="markForm">
-          <input type="hidden" id="markId">
-          <div class="mb-2"><label class="form-label">Student Name</label><input class="form-control" id="studentName" required maxlength="100"></div>
-          <div class="mb-2"><label class="form-label">Subject</label><input class="form-control" id="subject" required maxlength="100"></div>
-          <div class="mb-2"><label class="form-label">Marks (0–100)</label><input type="number" class="form-control" id="marks" min="0" max="100" required></div>
-          <div class="mb-3"><label class="form-label">Exam Date</label><input type="date" class="form-control" id="examDate" required></div>
-          <button class="btn btn-primary" type="submit">Save Record</button>
-          <button class="btn btn-outline-secondary" type="button" onclick="resetForm()">Clear</button>
-        </form>
-      </div>
-      <div class="card p-3 mt-3">
-        <h5>Reports</h5>
-        <label class="form-label">Minimum Marks</label>
-        <div class="input-group mb-2"><input type="number" id="minMarks" class="form-control" min="0" max="100" placeholder="e.g. 40"><button class="btn btn-outline-primary" onclick="thresholdReport()">Filter</button></div>
-        <label class="form-label">Subject</label>
-        <div class="input-group mb-2"><input id="subjectFilter" class="form-control" placeholder="e.g. Mathematics"><button class="btn btn-outline-primary" onclick="subjectReport()">Search</button></div>
-        <label class="form-label">Top Scorers Limit</label>
-        <div class="input-group"><input type="number" id="limit" class="form-control" min="1" max="100" value="5"><button class="btn btn-outline-primary" onclick="topReport()">Show Top</button></div>
-        <button class="btn btn-link px-0 mt-2" onclick="loadMarks()">Show All Records</button>
-      </div>
+
+    <!-- HEADER -->
+
+    <div class="header mb-4">
+        <h2>Student Mark Management System</h2>
+        <p class="mb-0">Manage Student Examination Marks</p>
     </div>
-    <div class="col-lg-8">
-      <div class="card p-3">
-        <div class="d-flex justify-content-between align-items-center mb-2"><h5 class="mb-0" id="tableTitle">Student Marks</h5><span class="text-secondary small" id="count"></span></div>
-        <div class="table-responsive"><table class="table table-hover align-middle">
-          <thead><tr><th>ID</th><th>Student</th><th>Subject</th><th>Marks</th><th>Exam Date</th><th>Actions</th></tr></thead>
-          <tbody id="marksBody"><tr><td colspan="6" class="text-center">Loading...</td></tr></tbody>
-        </table></div>
-        <div id="message" class="small"></div>
-      </div>
+
+
+    <div class="row g-3">
+
+        <!-- FORM SECTION -->
+
+        <div class="col-lg-4">
+
+            <div class="card p-3">
+
+                <h5 id="formTitle">Add Student Marks</h5>
+
+                <form id="markForm">
+
+                    <input type="hidden" id="markId">
+
+                    <!-- USN -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">USN</label>
+
+                        <input type="text"
+                               id="usn"
+                               class="form-control"
+                               placeholder="Enter Student USN"
+                               required>
+
+                    </div>
+
+
+                    <!-- STUDENT NAME -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">Student Name</label>
+
+                        <input type="text"
+                               id="studentName"
+                               class="form-control"
+                               placeholder="Enter Student Name"
+                               required>
+
+                        <small class="text-muted">
+                            Only alphabets and spaces allowed.
+                        </small>
+
+                    </div>
+
+
+                    <!-- SUBJECT DROPDOWN -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">Subject</label>
+
+                        <select id="subject"
+                                class="form-select"
+                                required>
+
+                            <option value="">Select Subject</option>
+
+                            <option value="Python">Python</option>
+
+                            <option value="DBMS">DBMS</option>
+
+                            <option value="Java">Java</option>
+
+                            <option value="Computer Networks">
+                                Computer Networks
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- MARKS -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">Marks (0-100)</label>
+
+                        <input type="number"
+                               id="marks"
+                               class="form-control"
+                               min="0"
+                               max="100"
+                               required>
+
+                    </div>
+
+
+                    <!-- EXAM DATE -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">Exam Date</label>
+
+                        <input type="date"
+                               id="examDate"
+                               class="form-control"
+                               required>
+
+                    </div>
+
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Save Record
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            id="clearBtn">
+                        Clear
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- REPORT SECTION -->
+
+            <div class="card p-3 mt-3">
+
+                <h5>Reports</h5>
+
+
+                <!-- MINIMUM MARKS -->
+
+                <label class="form-label">Minimum Marks</label>
+
+                <div class="input-group mb-3">
+
+                    <input type="number"
+                           id="minMarks"
+                           class="form-control"
+                           min="0"
+                           max="100"
+                           placeholder="Enter minimum marks">
+
+                    <button class="btn btn-outline-primary"
+                            id="thresholdBtn">
+                        Search
+                    </button>
+
+                </div>
+
+
+                <!-- SUBJECT REPORT -->
+
+                <label class="form-label">Subject</label>
+
+                <div class="input-group mb-3">
+
+                    <select id="subjectFilter"
+                            class="form-select">
+
+                        <option value="">Select Subject</option>
+
+                        <option value="Python">Python</option>
+
+                        <option value="DBMS">DBMS</option>
+
+                        <option value="Java">Java</option>
+
+                        <option value="Computer Networks">
+                            Computer Networks
+                        </option>
+
+                    </select>
+
+                    <button class="btn btn-outline-primary"
+                            id="subjectBtn">
+                        Search
+                    </button>
+
+                </div>
+
+
+                <!-- TOP SCORERS -->
+
+                <label class="form-label">Top Scorers Limit</label>
+
+                <div class="input-group">
+
+                    <input type="number"
+                           id="limit"
+                           class="form-control"
+                           min="1"
+                           max="100"
+                           value="5">
+
+                    <button class="btn btn-outline-primary"
+                            id="topBtn">
+                        Show Top
+                    </button>
+
+                </div>
+
+
+                <button class="btn btn-link mt-2"
+                        id="showAllBtn">
+                    Show All Records
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- TABLE SECTION -->
+
+        <div class="col-lg-8">
+
+            <div class="card p-3">
+
+                <div class="d-flex justify-content-between mb-3">
+
+                    <h5 id="tableTitle">All Student Records</h5>
+
+                    <span id="count" class="badge bg-secondary">
+                        0 Records
+                    </span>
+
+                </div>
+
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Mark ID</th>
+
+                                <th>USN</th>
+
+                                <th>Student Name</th>
+
+                                <th>Subject</th>
+
+                                <th>Marks</th>
+
+                                <th>Exam Date</th>
+
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="marksBody">
+
+                            <tr>
+
+                                <td colspan="7" class="text-center">
+                                    Loading...
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div id="message" class="mt-2"></div>
+
+            </div>
+
+        </div>
+
     </div>
-  </div>
+
 </div>
+
+
 <script>
-const API='/api/v1/marks';
-const body=document.getElementById('marksBody');
-function message(text,error=false){const el=document.getElementById('message');el.textContent=text;el.className='small '+(error?'text-danger':'text-success');}
-async function request(url,options={}){const res=await fetch(url,options);if(!res.ok){let msg='Request failed';try{const data=await res.json();msg=data.error||msg;}catch{}throw new Error(msg);}return res.status===204?null:res.json();}
-function render(rows){
- document.getElementById('count').textContent=rows.length+' record(s)';
- body.innerHTML=rows.length?'': '<tr><td colspan="6" class="text-center text-secondary">No records found</td></tr>';
- rows.forEach(m=>{const tr=document.createElement('tr');const badge=m.marks>=75?'<span class="badge badge-dist">Distinction</span>':m.marks>=40?'<span class="badge badge-pass">Pass</span>':'<span class="badge bg-danger">Fail</span>';
- tr.innerHTML=`<td>${m.id}</td><td>${escapeHtml(m.studentName)}</td><td>${escapeHtml(m.subject)}</td><td><strong>${m.marks}</strong> ${badge}</td><td>${m.examDate}</td><td><button class="btn btn-sm btn-outline-primary me-1" onclick="editMark(${m.id})">Edit</button><button class="btn btn-sm btn-outline-danger" onclick="deleteMark(${m.id})">Delete</button></td>`;body.appendChild(tr);});
-}
-function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-async function loadMarks(){try{render(await request(API));document.getElementById('tableTitle').textContent='All Student Marks';message('Records loaded.');}catch(e){message(e.message,true);}}
-document.getElementById('markForm').addEventListener('submit',async e=>{
- e.preventDefault();const id=document.getElementById('markId').value;
- const data={studentName:studentName.value.trim(),subject:subject.value.trim(),marks:Number(marks.value),examDate:examDate.value};
- try{await request(id?`${API}/${id}`:API,{method:id?'PUT':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});resetForm();await loadMarks();message(id?'Record updated successfully.':'Record added successfully.');}catch(err){message(err.message,true);}
+
+const API = "/api/v1/marks";
+
+const body = document.getElementById("marksBody");
+
+
+// GET FORM ELEMENTS
+
+const markForm = document.getElementById("markForm");
+
+const markId = document.getElementById("markId");
+
+const usn = document.getElementById("usn");
+
+const studentName = document.getElementById("studentName");
+
+const subject = document.getElementById("subject");
+
+const marks = document.getElementById("marks");
+
+const examDate = document.getElementById("examDate");
+
+
+// STUDENT NAME VALIDATION
+
+studentName.addEventListener("input", function() {
+
+    this.value = this.value.replace(/[^a-zA-Z ]/g, "");
+
 });
-async function editMark(id){try{const m=await request(`${API}/${id}`);document.getElementById('markId').value=m.id;studentName.value=m.studentName;subject.value=m.subject;marks.value=m.marks;examDate.value=m.examDate;document.getElementById('formTitle').textContent='Edit Student Mark';window.scrollTo({top:0,behavior:'smooth'});}catch(e){message(e.message,true);}}
-async function deleteMark(id){if(!confirm('Delete this mark record?'))return;try{await request(`${API}/${id}`,{method:'DELETE'});await loadMarks();message('Record deleted.');}catch(e){message(e.message,true);}}
-function resetForm(){document.getElementById('markForm').reset();document.getElementById('markId').value='';document.getElementById('formTitle').textContent='Add Student Mark';}
-async function showReport(url,title){try{render(await request(url));document.getElementById('tableTitle').textContent=title;message('Report generated.');}catch(e){message(e.message,true);}}
-function thresholdReport(){showReport(`${API}/reports/threshold?minMarks=${encodeURIComponent(document.getElementById('minMarks').value)}`,'Minimum Marks Report');}
-function subjectReport(){showReport(`${API}/reports/subject?subject=${encodeURIComponent(document.getElementById('subjectFilter').value)}`,'Subject-wise Report');}
-function topReport(){showReport(`${API}/reports/top?limit=${encodeURIComponent(document.getElementById('limit').value)}`,'Top Scorers');}
+
+
+// USN TO UPPERCASE
+
+usn.addEventListener("input", function() {
+
+    this.value = this.value.toUpperCase();
+
+});
+
+
+// DISPLAY MESSAGE
+
+function showMessage(text, error = false) {
+
+    const msg = document.getElementById("message");
+
+    msg.textContent = text;
+
+    msg.className = error ? "text-danger mt-2" : "text-success mt-2";
+
+}
+
+
+// API REQUEST FUNCTION
+
+async function request(url, options = {}) {
+
+    const response = await fetch(url, options);
+
+    if (!response.ok) {
+
+        let error = "Something went wrong";
+
+        try {
+
+            const data = await response.json();
+
+            error = data.error || error;
+
+        } catch (e) {}
+
+        throw new Error(error);
+
+    }
+
+    return response.status === 204 ? null : response.json();
+
+}
+
+
+// DISPLAY STUDENT RECORDS
+
+function render(rows) {
+
+    document.getElementById("count").textContent =
+        rows.length + " Records";
+
+    body.innerHTML = "";
+
+    if (rows.length === 0) {
+
+        body.innerHTML = `
+            <tr>
+                <td colspan="7" class="text-center">
+                    No records found
+                </td>
+            </tr>
+        `;
+
+        return;
+
+    }
+
+
+    rows.forEach(m => {
+
+        let badge = "";
+
+        if (m.marks >= 75) {
+
+            badge = '<span class="badge bg-primary">Distinction</span>';
+
+        }
+
+        else if (m.marks >= 40) {
+
+            badge = '<span class="badge bg-success">Pass</span>';
+
+        }
+
+        else {
+
+            badge = '<span class="badge bg-danger">Fail</span>';
+
+        }
+
+
+        const tr = document.createElement("tr");
+
+
+        const values = [
+            m.id,
+            m.usn,
+            m.studentName,
+            m.subject,
+            m.marks,
+            m.examDate
+        ];
+
+
+        values.forEach(value => {
+
+            const td = document.createElement("td");
+
+            td.textContent = value;
+
+            tr.appendChild(td);
+
+        });
+
+
+        // MARKS BADGE
+
+        tr.children[4].innerHTML =
+            Number(m.marks) + " " + badge;
+
+
+        // ACTION BUTTONS
+
+        const actionCell = document.createElement("td");
+
+        actionCell.innerHTML = `
+
+            <button class="btn btn-sm btn-outline-primary me-1"
+                    onclick="editMark(${m.id})">
+                Edit
+            </button>
+
+            <button class="btn btn-sm btn-outline-danger"
+                    onclick="deleteMark(${m.id})">
+                Delete
+            </button>
+
+        `;
+
+
+        tr.appendChild(actionCell);
+
+        body.appendChild(tr);
+
+    });
+
+}
+
+
+// LOAD ALL RECORDS
+
+async function loadMarks() {
+
+    try {
+
+        const rows = await request(API);
+
+        render(rows);
+
+        document.getElementById("tableTitle").textContent =
+            "All Student Records";
+
+        showMessage("Records loaded successfully");
+
+    }
+
+    catch (error) {
+
+        showMessage(error.message, true);
+
+    }
+
+}
+
+
+// ADD / UPDATE RECORD
+
+markForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+
+    const id = markId.value;
+
+
+    const data = {
+
+        usn: usn.value.trim(),
+
+        studentName: studentName.value.trim(),
+
+        subject: subject.value,
+
+        marks: Number(marks.value),
+
+        examDate: examDate.value
+
+    };
+
+
+    try {
+
+        await request(
+
+            id ? `${API}/${id}` : API,
+
+            {
+
+                method: id ? "PUT" : "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(data)
+
+            }
+
+        );
+
+
+        resetForm();
+
+        await loadMarks();
+
+        showMessage(
+            id ? "Record updated successfully"
+               : "Record added successfully"
+        );
+
+    }
+
+    catch (error) {
+
+        showMessage(error.message, true);
+
+    }
+
+});
+
+
+// EDIT RECORD
+
+async function editMark(id) {
+
+    try {
+
+        const m = await request(`${API}/${id}`);
+
+        markId.value = m.id;
+
+        usn.value = m.usn;
+
+        studentName.value = m.studentName;
+
+        subject.value = m.subject;
+
+        marks.value = m.marks;
+
+        examDate.value = m.examDate;
+
+
+        document.getElementById("formTitle").textContent =
+            "Edit Student Marks";
+
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+    catch (error) {
+
+        showMessage(error.message, true);
+
+    }
+
+}
+
+
+// DELETE RECORD
+
+async function deleteMark(id) {
+
+    if (!confirm("Are you sure you want to delete this record?")) {
+
+        return;
+
+    }
+
+
+    try {
+
+        await request(`${API}/${id}`, {
+
+            method: "DELETE"
+
+        });
+
+
+        await loadMarks();
+
+        showMessage("Record deleted successfully");
+
+    }
+
+    catch (error) {
+
+        showMessage(error.message, true);
+
+    }
+
+}
+
+
+// RESET FORM
+
+function resetForm() {
+
+    markForm.reset();
+
+    markId.value = "";
+
+    document.getElementById("formTitle").textContent =
+        "Add Student Marks";
+
+}
+
+
+// CLEAR BUTTON
+
+document.getElementById("clearBtn")
+.addEventListener("click", resetForm);
+
+
+// THRESHOLD REPORT
+
+document.getElementById("thresholdBtn")
+.addEventListener("click", function() {
+
+    const min = document.getElementById("minMarks").value;
+
+    if (min === "") {
+
+        showMessage("Please enter minimum marks", true);
+
+        return;
+
+    }
+
+
+    showReport(
+
+        `${API}/reports/threshold?minMarks=${encodeURIComponent(min)}`,
+
+        "Minimum Marks Report"
+
+    );
+
+});
+
+
+// SUBJECT REPORT
+
+document.getElementById("subjectBtn")
+.addEventListener("click", function() {
+
+    const selectedSubject =
+        document.getElementById("subjectFilter").value;
+
+
+    if (!selectedSubject) {
+
+        showMessage("Please select a subject", true);
+
+        return;
+
+    }
+
+
+    showReport(
+
+        `${API}/reports/subject?subject=${encodeURIComponent(selectedSubject)}`,
+
+        "Subject Wise Report"
+
+    );
+
+});
+
+
+// TOP SCORERS REPORT
+
+document.getElementById("topBtn")
+.addEventListener("click", function() {
+
+    const limit = document.getElementById("limit").value;
+
+
+    if (!limit || Number(limit) < 1 || Number(limit) > 100) {
+
+        showMessage("Enter a limit between 1 and 100", true);
+
+        return;
+
+    }
+
+
+    showReport(
+
+        `${API}/reports/top?limit=${encodeURIComponent(limit)}`,
+
+        "Top Scorers"
+
+    );
+
+});
+
+
+// COMMON REPORT FUNCTION
+
+async function showReport(url, title) {
+
+    try {
+
+        const rows = await request(url);
+
+        render(rows);
+
+        document.getElementById("tableTitle").textContent =
+            title;
+
+        showMessage("Report generated successfully");
+
+    }
+
+    catch (error) {
+
+        showMessage(error.message, true);
+
+    }
+
+}
+
+
+// SHOW ALL RECORDS
+
+document.getElementById("showAllBtn")
+.addEventListener("click", loadMarks);
+
+
+// INITIAL LOAD
+
 loadMarks();
+
 </script>
-</body></html>
+
+</body>
+</html>
