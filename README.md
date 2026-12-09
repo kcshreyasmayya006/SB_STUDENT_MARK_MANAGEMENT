@@ -240,3 +240,28 @@ This project is intended for educational and learning purposes.
 Screenshot
 
 --------------------------------------------------------------------------------------------
+
+##output 1 :
+
+<img width="1747" height="906" alt="dashboard" src="https://github.com/user-attachments/assets/28672196-b113-4661-b7e6-1f84030255c3" />
+
+##output 2 :
+
+<img width="652" height="722" alt="add students" src="https://github.com/user-attachments/assets/3e9b274a-336c-4b5f-acc4-b832e2a603de" />
+
+##output 3 :
+
+<img width="1777" height="832" alt="delete student" src="https://github.com/user-attachments/assets/a3ba0d0b-8b81-48c0-af59-14f7044a5ee9" />
+
+##output 4 :
+
+<img width="845" height="737" alt="edit student" src="https://github.com/user-attachments/assets/e19aa830-4e9b-4750-a8b4-c90a1746addd" />
+
+##output 5 :
+
+<img width="1302" height="481" alt="reports" src="https://github.com/user-attachments/assets/fdf7e6e4-36e3-47d6-921b-6cf788c02a35" />
+
+##output 6 :
+
+<img width="1156" height="712" alt="student records" src="https://github.com/user-attachments/assets/3e62469b-41ac-4078-aed3-61cefebfd4b6" />
+
